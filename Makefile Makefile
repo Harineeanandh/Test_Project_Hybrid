@@ -1,0 +1,16 @@
+.PHONY: setup run test fmt
+
+setup:
+	python -m venv .venv && \
+	. .venv/bin/activate || . .venv/Scripts/activate && \
+	pip install -U pip && pip install -r requirements.txt && \
+	python -m nltk.downloader punkt
+
+run:
+	uvicorn app.main:app --reload
+
+test:
+	pytest -q
+
+fmt:
+	ruff check . --fix || true
