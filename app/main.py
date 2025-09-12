@@ -6,7 +6,8 @@ import httpx
 from datetime import datetime, timezone
 from fastapi import Query
 
-from app import store, nlp, llm
+from app import store, llm
+from app import nlp
 
 app = FastAPI(title="URL Briefs API (Hybrid)", debug=bool(os.getenv("DEBUG", False)))
 store.init_db()
